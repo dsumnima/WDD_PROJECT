@@ -1,0 +1,13 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Booking {{ b['booking_ref'] }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('my_bookings') }}">&larr; My bookings</a></p>
+<section class="card receipt">{% include '_receipt_body.html' %}</section>
+<div class="actions">
+  <a class="btn" href="{{ url_for('booking_receipt', ref=b['booking_ref']) }}">Download receipt</a>
+  <button class="btn ghost" type="button" data-print>Print receipt</button>
+  {% if can_change %}<a class="btn ghost" href="{{ url_for('booking_edit', ref=b['booking_ref']) }}">Change dates or guests</a>
+  <a class="btn danger" href="{{ url_for('booking_cancel', ref=b['booking_ref']) }}">Cancel booking</a>{% endif %}
+</div>
+{% endblock %}
