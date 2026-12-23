@@ -1,0 +1,35 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Review and pay{% endblock %}
+{% block content %}
+<h1>Review your booking</h1>
+<div class="two-col">
+<section class="card">
+  <h2>{{ h['name'] }}</h2>
+  <dl class="facts">
+    <dt>Room type</dt><dd>{{ t['name'] }} x {{ rooms }}</dd>
+    <dt>Check-in</dt><dd>{{ ci|dmy }} ({{ 'peak' if q['peak'] else 'off-peak' }} season)</dd>
+    <dt>Check-out</dt><dd>{{ co|dmy }} ({{ q['nights'] }} night{{ '' if q['nights'] == 1 else 's' }})</dd>
+    <dt>Guests per room</dt><dd>{{ guests }}</dd>
+  </dl>
+</section>
+<section class="card">
+  <h2>Price</h2>
+  <dl class="facts">
+    <dt>Room rate per night</dt><dd>{{ q['nightly']|money(code) }}</dd>
+    {% if q['extra'] %}<dt>Second guest per night</dt><dd>{{ q['extra']|money(code) }}</dd>{% endif %}
+    <dt>Subtotal</dt><dd>{{ q['subtotal']|money(code) }}</dd>
+    {% if q['discount_pct'] %}<dt>Early booking discount ({{ q['discount_pct'] }}%)</dt><dd>-{{ q['discount']|money(code) }}</dd>{% endif %}
+    <dt class="total">Total to pay</dt><dd class="total">{{ q['total']|money(code) }}</dd>
+  </dl>
+  <p class="hint">Cancellation is free 60 or more days before check-in. 30-59 days: 50% charge. Under 30 days: 100% charge.</p>
+  <form method="post" action="{{ url_for('book_confirm') }}">
+    <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="hotel_id" value="{{ h['hotel_id'] }}"><input type="hidden" name="room_type_id" value="{{ t['room_type_id'] }}">
+    <input type="hidden" name="check_in" value="{{ ci.isoformat() }}"><input type="hidden" name="check_out" value="{{ co.isoformat() }}">
+    <input type="hidden" name="rooms" value="{{ rooms }}"><input type="hidden" name="guests" value="{{ guests }}">
+    <button class="btn pay" type="submit">Pay with PayPal (simulated)</button>
+  </form>
+</section>
+</div>
+{% endblock %}
