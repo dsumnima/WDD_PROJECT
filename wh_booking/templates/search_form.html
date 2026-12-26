@@ -1,0 +1,16 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+<form class="search-card" method="get" action="{{ url_for('search') }}">
+  <div class="field wide"><label for="hotel_id">Destination</label>
+    <select id="hotel_id" name="hotel_id"><option value="">All destinations</option>
+    {% for h in hotels %}<option value="{{ h['hotel_id'] }}" {{ 'selected' if city_id|string == h['hotel_id']|string }}>{{ h['city'] }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="check_in">Check-in</label><input id="check_in" name="check_in" type="date" required min="{{ today().isoformat() }}" max="{{ max_day }}" value="{{ ci.isoformat() if ci }}"></div>
+  <div class="field"><label for="check_out">Check-out</label><input id="check_out" name="check_out" type="date" required min="{{ today().isoformat() }}" value="{{ co.isoformat() if co }}"></div>
+  <div class="field"><label for="rooms">Rooms</label><input id="rooms" name="rooms" type="number" min="1" max="10" value="{{ rooms or 1 }}"></div>
+  <div class="field"><label for="guests">Guests per room</label><input id="guests" name="guests" type="number" min="1" max="4" value="{{ guests or 1 }}"></div>
+  <div class="field"><label for="room_type_id">Room type</label>
+    <select id="room_type_id" name="room_type_id"><option value="">Any room type</option>
+    {% for t in types %}<option value="{{ t['room_type_id'] }}" {{ 'selected' if type_id|string == t['room_type_id']|string }}>{{ t['name'] }}</option>{% endfor %}</select></div>
+  <div class="field"><label for="currency">Show prices in</label>
+    <select id="currency" name="currency">{% for c in currencies %}<option value="{{ c['currency_code'] }}" {{ 'selected' if cur == c['currency_code'] }}>{{ c['currency_code'] }} ({{ c['symbol'] }})</option>{% endfor %}</select></div>
+  <button class="btn" type="submit">Search rooms</button>
+</form>

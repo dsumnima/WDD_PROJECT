@@ -1,0 +1,7 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Error {{ code }}{% endblock %}
+{% block content %}
+<h1>{{ 'Page not found' if code == 404 else 'Access denied' if code == 403 else 'Something went wrong' }}</h1>
+<p>{{ message }}</p><a class="btn" href="{{ url_for('home') }}">Back to home</a>
+{% endblock %}

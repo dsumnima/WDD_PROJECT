@@ -1,0 +1,20 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+<h2>Booking receipt</h2>
+<p class="refline">Booking ID <strong>{{ b['booking_ref'] }}</strong> &middot; <span class="status {{ b['status'] }}">{{ b['status']|capitalize }}</span></p>
+<dl class="facts">
+  <dt>Guest</dt><dd>{{ cust['full_name'] }} ({{ cust['email'] }})</dd>
+  <dt>Hotel</dt><dd>{{ items[0]['hotel_name'] }}, {{ items[0]['city'] }}</dd>
+  <dt>Check-in</dt><dd>{{ b['check_in']|dmy }}</dd>
+  <dt>Check-out</dt><dd>{{ b['check_out']|dmy }} ({{ tot['nights'] }} night{{ '' if tot['nights'] == 1 else 's' }})</dd>
+  <dt>Guests per room</dt><dd>{{ b['guests_per_room'] }}</dd>
+  <dt>Booked on</dt><dd>{{ b['booking_date']|dmy }}</dd>
+</dl>
+<table><thead><tr><th>Room</th><th>Type</th><th>Per night</th><th>2nd guest</th></tr></thead><tbody>
+{% for i in items %}<tr><td>{{ i['room_number'] }}</td><td>{{ i['type_name'] }}</td><td>{{ i['nightly_rate_gbp']|money(b['currency_code'], b['exchange_rate']) }}</td><td>{{ i['extra_guest_gbp']|money(b['currency_code'], b['exchange_rate']) }}</td></tr>{% endfor %}
+</tbody></table>
+<dl class="facts">
+  {% if b['discount_pct'] %}<dt>Early booking discount</dt><dd>{{ b['discount_pct'] }}%</dd>{% endif %}
+  <dt class="total">Total</dt><dd class="total">{{ tot['total_gbp']|money(b['currency_code'], b['exchange_rate']) }}{% if b['currency_code'] != 'GBP' %} ({{ tot['total_gbp']|money('GBP') }}){% endif %}</dd>
+  {% if pay %}<dt>Payment</dt><dd>{{ pay['method'] }}, {{ pay['status']|replace('_', ' ') }}</dd>{% endif %}
+  {% if b['status'] == 'cancelled' %}<dt>Cancellation charge</dt><dd>{{ b['cancellation_charge_gbp']|money(b['currency_code'], b['exchange_rate']) }}</dd>{% endif %}
+</dl>

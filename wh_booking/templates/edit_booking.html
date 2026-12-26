@@ -1,0 +1,14 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Change booking{% endblock %}
+{% block content %}
+<h1>Change booking {{ b['booking_ref'] }}</h1>
+<p class="muted">Your {{ items|length }} room(s) at {{ items[0]['hotel_name'] }} stay the same. The price is recalculated for the new dates.</p>
+<form method="post" class="form narrow">
+  <input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+  <label for="check_in">Check-in</label><input id="check_in" name="check_in" type="date" required min="{{ today().isoformat() }}" value="{{ request.form.get('check_in', b['check_in']) }}">
+  <label for="check_out">Check-out</label><input id="check_out" name="check_out" type="date" required min="{{ today().isoformat() }}" value="{{ request.form.get('check_out', b['check_out']) }}">
+  <label for="guests">Guests per room</label><input id="guests" name="guests" type="number" min="1" max="4" value="{{ request.form.get('guests', b['guests_per_room']) }}">
+  <button class="btn" type="submit">Save changes</button>
+</form>
+{% endblock %}

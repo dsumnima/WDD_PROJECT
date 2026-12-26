@@ -1,0 +1,16 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Cancel booking{% endblock %}
+{% block content %}
+<h1>Cancel booking {{ b['booking_ref'] }}?</h1>
+<section class="card">
+<dl class="facts">
+  <dt>Booking total</dt><dd>{{ tot['total_gbp']|money(b['currency_code'], b['exchange_rate']) }}</dd>
+  <dt>Cancellation charge ({{ pct }}%)</dt><dd>{{ charge|money(b['currency_code'], b['exchange_rate']) }}</dd>
+  <dt class="total">Refund</dt><dd class="total">{{ refund|money(b['currency_code'], b['exchange_rate']) }}</dd>
+</dl>
+<p class="hint">Charge depends on days left before check-in: 60+ days free, 30-59 days 50%, under 30 days 100%.</p>
+<form method="post" class="actions"><input type="hidden" name="_csrf" value="{{ csrf_token() }}">
+<button class="btn danger" type="submit">Yes, cancel booking</button><a class="btn ghost" href="{{ url_for('booking_detail', ref=b['booking_ref']) }}">Keep booking</a></form>
+</section>
+{% endblock %}

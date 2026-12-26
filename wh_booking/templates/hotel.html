@@ -1,0 +1,14 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}{{ h['name'] }}{% endblock %}
+{% block content %}
+<p><a href="{{ url_for('home') }}#destinations">&larr; All destinations</a></p>
+<h1>{{ h['name'] }}</h1>
+<p class="lead">{{ h['description'] }}</p>
+<div class="table-scroll"><table>
+<caption>Rooms and nightly rates (GBP, based on the check-in date)</caption>
+<thead><tr><th>Room type</th><th>Rooms</th><th>Guests</th><th>Peak (Apr-Aug, Nov-Dec)</th><th>Off-peak</th><th>Features</th></tr></thead>
+<tbody>{% for r in rows %}<tr><td>{{ r['t']['name'] }}</td><td>{{ r['count'] }}</td><td>up to {{ r['t']['max_guests'] }}</td><td>{{ r['peak']|money('GBP') }}</td><td>{{ r['off']|money('GBP') }}</td><td>{{ r['features']|join(', ') }}</td></tr>{% endfor %}</tbody></table></div>
+<p class="muted">A second guest in a Double room adds 10% of the Standard rate per night.</p>
+<a class="btn" href="{{ url_for('search', hotel_id=h['hotel_id']) }}">Check availability</a>
+{% endblock %}

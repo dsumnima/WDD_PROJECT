@@ -1,0 +1,26 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Book your stay{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <h1>Seventeen cities. One simple booking.</h1>
+  <p>Choose your city and dates, see live prices in your own currency, and book up to three months ahead. Book early and save up to 30%.</p>
+
+  {% include '_search_form_home.html' %}
+</section>
+<section id="destinations">
+  <h2>Our destinations</h2>
+  <p class="muted">Every hotel has Standard, Double and Family rooms. Prices below are standard-room rates per night in {{ cur }}.</p>
+  <div class="grid">
+  {% for h in hotels %}
+    <a class="dest c{{ loop.index0 % 6 }}" href="{{ url_for('hotel', hotel_id=h['hotel_id']) }}">
+      <span class="initial" aria-hidden="true">{{ h['city'][0] }}</span>
+      <strong>{{ h['city'] }}</strong>
+      <span>{{ h['capacity'] }} rooms</span>
+      <span class="from">Off-peak from {{ h['offpeak_rate']|money(cur) }}</span>
+    </a>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}

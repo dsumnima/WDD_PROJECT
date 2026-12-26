@@ -1,0 +1,29 @@
+{# Student ID: [YOUR_STUDENT_ID] | Student Name: [YOUR_STUDENT_NAME] #}
+{% extends 'base.html' %}
+{% block title %}Find a room{% endblock %}
+{% block content %}
+<h1>Find a room</h1>
+{% include '_search_form.html' %}
+{% if error %}<div class="flash error">{{ error }}</div>{% endif %}
+{% if searched and not error %}
+  <h2>{{ results|length }} option{{ '' if results|length == 1 else 's' }} found</h2>
+  {% if not results %}<p class="empty">No rooms match those dates and guests. Try different dates, fewer rooms, or another destination.</p>{% endif %}
+  <div class="results">
+  {% for r in results %}
+    <article class="card result">
+      <div>
+        <h3>{{ r['h']['name'] }} <span class="tag">{{ r['t']['name'] }}</span></h3>
+        <p class="muted">{{ r['q']['nights'] }} night{{ '' if r['q']['nights'] == 1 else 's' }}, {{ rooms }} room{{ '' if rooms == 1 else 's' }}, {{ guests }} guest{{ '' if guests == 1 else 's' }} per room &middot; {{ r['free'] }} available &middot; {{ 'Peak' if r['q']['peak'] else 'Off-peak' }} season</p>
+        <ul class="chips">{% for f in r['features'] %}<li>{{ f }}</li>{% endfor %}</ul>
+      </div>
+      <div class="price">
+        {% if r['q']['discount_pct'] %}<span class="was">{{ r['q']['subtotal']|money(code) }}</span><span class="save">Save {{ r['q']['discount_pct'] }}% for booking early</span>{% endif %}
+        <strong>{{ r['q']['total']|money(code) }}</strong>
+        <span class="muted">{{ r['q']['nightly']|money(code) }} per room per night{% if r['q']['extra'] %} + {{ r['q']['extra']|money(code) }} second guest{% endif %}</span>
+        <a class="btn" href="{{ url_for('book_review', hotel_id=r['h']['hotel_id'], room_type_id=r['t']['room_type_id'], check_in=ci.isoformat(), check_out=co.isoformat(), rooms=rooms, guests=guests) }}">Select room</a>
+      </div>
+    </article>
+  {% endfor %}
+  </div>
+{% endif %}
+{% endblock %}
